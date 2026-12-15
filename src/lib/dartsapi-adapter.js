@@ -55,7 +55,7 @@ export function isWorldDartsChampionshipEvent(event, targetEventId = null) {
   }
 
   // Fallback for "World Championship" events with major/premier tier in Dec-Jan
-  return tier === 'major' || tier === 'premier' || tier === 'pdc_major' || tier === 'televised';
+  return tier === 'major' || tier === 'majors' || tier === 'premier' || tier === 'pdc_major' || tier === 'televised';
 }
 
 export function findWorldChampionshipEvent(calendarItems = []) {

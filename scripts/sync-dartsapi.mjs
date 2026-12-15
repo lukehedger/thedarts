@@ -103,19 +103,19 @@ async function main() {
   const lastDate = baseSchedule.days[baseSchedule.days.length - 1]?.date || '2027-01-03';
 
   let targetEventId = baseSchedule.tournament?.dartsApiEventId || null;
+  let targetCompetitionId = baseSchedule.tournament?.dartsApiCompetitionId || null;
 
-  // Discover PDC World Darts Championship event_id once via /v1/calendar.
+  // Discover PDC World Darts Championship event_id & competition_id once via /v1/calendar.
   if (!targetEventId) {
     const calendar = await fetchPaginated(`/v1/calendar?from=2026-12-01&to=2027-01-10`, 2);
     if (calendar.ok) {
-      console.log(
-        `[calendar] HTTP ${calendar.status} (${calendar.items.length} events):`,
-        calendar.items.map((e) => `${e.name} [${e.organiser}/${e.tier}/${e.event_id}]`).join('; ')
-      );
       const found = findWorldChampionshipEvent(calendar.items);
       if (found?.event_id) {
         targetEventId = found.event_id;
-        console.log(`[calendar] Matched World Darts Championship event: ${found.name} (${targetEventId})`);
+        targetCompetitionId = found.competition_id || null;
+        console.log(
+          `[calendar] Matched World Darts Championship: ${found.name} (event=${targetEventId}, competition=${targetCompetitionId || 'none'})`
+        );
       }
     } else {
       console.warn(`[calendar] HTTP ${calendar.status}:`, JSON.stringify(calendar.error));
@@ -123,11 +123,17 @@ async function main() {
   }
 
   // Primary call: /v1/results (returns yesterday UTC on Free key, full tournament window on paid plans).
-  const resultsPath = targetEventId
-    ? `/v1/results?event_id=${encodeURIComponent(targetEventId)}&from=${firstDate}&to=${lastDate}&limit=100`
-    : `/v1/results?from=${firstDate}&to=${lastDate}&limit=100`;
+  const queryParams = new URLSearchParams({
+    organiser: 'pdc',
+    from: firstDate,
+    to: lastDate,
+    limit: '100',
+  });
+  if (targetCompetitionId) {
+    queryParams.set('competition_id', targetCompetitionId);
+  }
 
-  const results = await fetchPaginated(resultsPath, 5);
+  const results = await fetchPaginated(`/v1/results?${queryParams.toString()}`, 5);
   if (!results.ok) {
     console.error(`[results] HTTP ${results.status}:`, JSON.stringify(results.error));
     process.exit(1);
@@ -138,11 +144,7 @@ async function main() {
 
   // Paid plans unlock upcoming fixtures and live in-play matches automatically.
   if (results.plan && results.plan !== 'free') {
-    const fixturesPath = targetEventId
-      ? `/v1/fixtures?event_id=${encodeURIComponent(targetEventId)}&from=${firstDate}&to=${lastDate}&limit=100`
-      : `/v1/fixtures?from=${firstDate}&to=${lastDate}&limit=100`;
-
-    const fixtures = await fetchPaginated(fixturesPath, 5);
+    const fixtures = await fetchPaginated(`/v1/fixtures?${queryParams.toString()}`, 5);
     if (fixtures.ok) {
       console.log(`[fixtures] HTTP ${fixtures.status} (${fixtures.items.length} items)`);
       combined.push(...fixtures.items);
@@ -171,23 +173,26 @@ async function main() {
     targetEventId,
   });
 
-  if (targetEventId) {
+  if (targetEventId || targetCompetitionId) {
     merged.tournament = {
       ...merged.tournament,
-      dartsApiEventId: targetEventId,
+      ...(targetEventId ? { dartsApiEventId: targetEventId } : {}),
+      ...(targetCompetitionId ? { dartsApiCompetitionId: targetCompetitionId } : {}),
     };
   }
 
   const daysChanged = JSON.stringify(baseSchedule.days) !== JSON.stringify(merged.days);
-  const eventIdChanged = (baseSchedule.tournament?.dartsApiEventId || null) !== (merged.tournament?.dartsApiEventId || null);
+  const metaChanged =
+    (baseSchedule.tournament?.dartsApiEventId || null) !== (merged.tournament?.dartsApiEventId || null) ||
+    (baseSchedule.tournament?.dartsApiCompetitionId || null) !== (merged.tournament?.dartsApiCompetitionId || null);
 
-  if (!daysChanged && !eventIdChanged) {
+  if (!daysChanged && !metaChanged) {
     console.log('No schedule changes detected; data/schedule.json left unchanged.');
     return;
   }
 
   await writeFile(SCHEDULE_PATH, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
-  console.log(`Updated data/schedule.json (daysChanged=${daysChanged}, eventIdChanged=${eventIdChanged}).`);
+  console.log(`Updated data/schedule.json (daysChanged=${daysChanged}, metaChanged=${metaChanged}).`);
 }
 
 main().catch((err) => {
