@@ -1,0 +1,672 @@
+{
+  "tournament": {
+    "id": "pdc-world-darts-championship-2026-27",
+    "name": "World Darts Championship 2026/27",
+    "venue": "Alexandra Palace, London",
+    "dateRangeLabel": "11 December to 3 January",
+    "startDate": "2026-12-11",
+    "endDate": "2027-01-03",
+    "totalDays": 24
+  },
+  "lastSyncedAt": null,
+  "source": "seed",
+  "days": [
+    {
+      "date": "2026-12-11",
+      "dayNumber": 1,
+      "roundCode": "R1",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-11-evening",
+          "period": "evening",
+          "startsAt": "2026-12-11T19:00:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "dayNumber": 2,
+      "roundCode": "R1",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-12-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-12T12:30:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-12-evening",
+          "period": "evening",
+          "startsAt": "2026-12-12T19:00:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "dayNumber": 3,
+      "roundCode": "R1",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-13-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-13T12:30:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "final", "home": { "name": "Ian White", "seed": null, "sets": 3 }, "away": { "name": "Kam Weng Cheng", "seed": null, "sets": 0 } },
+            { "order": 2, "status": "final", "home": { "name": "Connor Scutt", "seed": null, "sets": 3 }, "away": { "name": "Carl Wilson", "seed": null, "sets": 1 } },
+            { "order": 3, "status": "final", "home": { "name": "Andrew Gilding", "seed": 28, "sets": 3 }, "away": { "name": "Lok Yin Lee", "seed": null, "sets": 1 } },
+            { "order": 4, "status": "final", "home": { "name": "Chris Dobey", "seed": 16, "sets": 2 }, "away": { "name": "Cor Dekker", "seed": null, "sets": 3 } }
+          ]
+        },
+        {
+          "id": "2026-12-13-evening",
+          "period": "evening",
+          "startsAt": "2026-12-13T19:00:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "final", "home": { "name": "Madars Razma", "seed": null, "sets": 1 }, "away": { "name": "Paolo Nebrida", "seed": null, "sets": 3 } },
+            { "order": 2, "status": "final", "home": { "name": "Lukas Wenig", "seed": null, "sets": 3 }, "away": { "name": "Vicky Pruim", "seed": null, "sets": 0 } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "dayNumber": 4,
+      "roundCode": "R1",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-14-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-14T12:30:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-14-evening",
+          "period": "evening",
+          "startsAt": "2026-12-14T19:00:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "dayNumber": 5,
+      "roundCode": "R1",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-15-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-15T12:30:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "scheduled", "home": { "name": "Justin Hood", "seed": null, "sets": null }, "away": { "name": "Daniel Larsson", "seed": null, "sets": null } },
+            { "order": 2, "status": "scheduled", "home": { "name": "Daryl Gurney", "seed": 31, "sets": null }, "away": { "name": "Andras Borbely", "seed": null, "sets": null } },
+            { "order": 3, "status": "scheduled", "home": { "name": "Alan Soutar", "seed": null, "sets": null }, "away": { "name": "Alexander Merkx", "seed": null, "sets": null } },
+            { "order": 4, "status": "scheduled", "home": { "name": "Ryan Searle", "seed": 14, "sets": null }, "away": { "name": "Tom Sykes", "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-15-evening",
+          "period": "evening",
+          "startsAt": "2026-12-15T19:00:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "scheduled", "home": { "name": "Cristo Reyes", "seed": null, "sets": null }, "away": { "name": "Archie Self", "seed": null, "sets": null } },
+            { "order": 2, "status": "scheduled", "home": { "name": "James Hurrell", "seed": null, "sets": null }, "away": { "name": "Charlie Manby", "seed": null, "sets": null } },
+            { "order": 3, "status": "scheduled", "home": { "name": "Jonny Clayton", "seed": 5, "sets": null }, "away": { "name": "Joe Hunt", "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "dayNumber": 6,
+      "roundCode": "R1",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-16-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-16T12:30:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-16-evening",
+          "period": "evening",
+          "startsAt": "2026-12-16T19:00:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "dayNumber": 7,
+      "roundCode": "R1",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-17-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-17T12:30:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-17-evening",
+          "period": "evening",
+          "startsAt": "2026-12-17T19:00:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "dayNumber": 8,
+      "roundCode": "R1",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-18-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-18T12:30:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-18-evening",
+          "period": "evening",
+          "startsAt": "2026-12-18T19:00:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "dayNumber": 9,
+      "roundCode": "R1",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-19-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-19T12:30:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-19-evening",
+          "period": "evening",
+          "startsAt": "2026-12-19T19:00:00Z",
+          "roundName": "Round 1",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "dayNumber": 10,
+      "roundCode": "R2",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-20-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-20T12:30:00Z",
+          "roundName": "Round 2",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-20-evening",
+          "period": "evening",
+          "startsAt": "2026-12-20T19:00:00Z",
+          "roundName": "Round 2",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "dayNumber": 11,
+      "roundCode": "R2",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-21-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-21T12:30:00Z",
+          "roundName": "Round 2",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-21-evening",
+          "period": "evening",
+          "startsAt": "2026-12-21T19:00:00Z",
+          "roundName": "Round 2",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "dayNumber": 12,
+      "roundCode": "R2",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-22-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-22T12:30:00Z",
+          "roundName": "Round 2",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-22-evening",
+          "period": "evening",
+          "startsAt": "2026-12-22T19:00:00Z",
+          "roundName": "Round 2",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "dayNumber": 13,
+      "roundCode": "R2",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-23-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-23T12:30:00Z",
+          "roundName": "Round 2",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-23-evening",
+          "period": "evening",
+          "startsAt": "2026-12-23T19:00:00Z",
+          "roundName": "Round 2",
+          "bestOfSets": 5,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 4, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "dayNumber": 14,
+      "roundCode": "Rest",
+      "rest": true,
+      "restNote": "Christmas Eve rest day. Play resumes on 27 December for Round 3.",
+      "sessions": []
+    },
+    {
+      "date": "2026-12-25",
+      "dayNumber": 15,
+      "roundCode": "Rest",
+      "rest": true,
+      "restNote": "Christmas Day rest day. Play resumes on 27 December for Round 3.",
+      "sessions": []
+    },
+    {
+      "date": "2026-12-26",
+      "dayNumber": 16,
+      "roundCode": "Rest",
+      "rest": true,
+      "restNote": "Boxing Day rest day. Play resumes on 27 December for Round 3.",
+      "sessions": []
+    },
+    {
+      "date": "2026-12-27",
+      "dayNumber": 17,
+      "roundCode": "R3",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-27-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-27T12:30:00Z",
+          "roundName": "Round 3",
+          "bestOfSets": 7,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-27-evening",
+          "period": "evening",
+          "startsAt": "2026-12-27T19:00:00Z",
+          "roundName": "Round 3",
+          "bestOfSets": 7,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "dayNumber": 18,
+      "roundCode": "R3",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-28-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-28T12:30:00Z",
+          "roundName": "Round 3",
+          "bestOfSets": 7,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-28-evening",
+          "period": "evening",
+          "startsAt": "2026-12-28T19:00:00Z",
+          "roundName": "Round 3",
+          "bestOfSets": 7,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "dayNumber": 19,
+      "roundCode": "R3",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-29-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-29T12:30:00Z",
+          "roundName": "Round 3",
+          "bestOfSets": 7,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-29-evening",
+          "period": "evening",
+          "startsAt": "2026-12-29T19:00:00Z",
+          "roundName": "Round 3",
+          "bestOfSets": 7,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "dayNumber": 20,
+      "roundCode": "R4",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2026-12-30-afternoon",
+          "period": "afternoon",
+          "startsAt": "2026-12-30T12:30:00Z",
+          "roundName": "Round 4",
+          "bestOfSets": 7,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2026-12-30-evening",
+          "period": "evening",
+          "startsAt": "2026-12-30T19:00:00Z",
+          "roundName": "Round 4",
+          "bestOfSets": 7,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 3, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "dayNumber": 21,
+      "roundCode": "Rest",
+      "rest": true,
+      "restNote": "New Year's Eve rest day. The Quarter-Finals begin on New Year's Day.",
+      "sessions": []
+    },
+    {
+      "date": "2027-01-01",
+      "dayNumber": 22,
+      "roundCode": "QF",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2027-01-01-afternoon",
+          "period": "afternoon",
+          "startsAt": "2027-01-01T12:30:00Z",
+          "roundName": "Quarter-Finals",
+          "bestOfSets": 9,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        },
+        {
+          "id": "2027-01-01-evening",
+          "period": "evening",
+          "startsAt": "2027-01-01T19:00:00Z",
+          "roundName": "Quarter-Finals",
+          "bestOfSets": 9,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "dayNumber": 23,
+      "roundCode": "SF",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2027-01-02-evening",
+          "period": "evening",
+          "startsAt": "2027-01-02T19:30:00Z",
+          "roundName": "Semi-Finals",
+          "bestOfSets": 11,
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } },
+            { "order": 2, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "dayNumber": 24,
+      "roundCode": "Final",
+      "rest": false,
+      "sessions": [
+        {
+          "id": "2027-01-03-evening",
+          "period": "evening",
+          "startsAt": "2027-01-03T20:00:00Z",
+          "roundName": "Final",
+          "bestOfSets": 13,
+          "note": "The two finalists are decided on Saturday night.",
+          "matches": [
+            { "order": 1, "status": "tbd", "home": { "name": null, "seed": null, "sets": null }, "away": { "name": null, "seed": null, "sets": null } }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0e14" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Schedule and results for the World Darts Championship 2026/27 at Alexandra Palace, London."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="The Darts" />
+
+    <title>World Darts Championship 2026/27</title>
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="site-header">
+        <h1 class="site-title" id="tournament-title">World Darts Championship 2026/27</h1>
+        <p class="site-subtitle" id="tournament-subtitle">
+          Alexandra Palace, London · 11 December to 3 January
+        </p>
+      </header>
+
+      <nav class="date-nav" aria-label="Tournament days">
+        <button
+          type="button"
+          class="nav-arrow"
+          id="prev-day"
+          aria-label="Previous day"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div class="date-strip" id="date-strip" role="tablist" aria-label="Select tournament day"></div>
+
+        <button
+          type="button"
+          class="nav-arrow"
+          id="next-day"
+          aria-label="Next day"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </nav>
+
+      <div class="today-bar" id="today-bar" hidden>
+        <button type="button" class="jump-today-btn" id="jump-today">
+          Jump to today
+        </button>
+      </div>
+
+      <section class="day-panel" id="day-panel" aria-live="polite">
+        <div class="day-heading-group">
+          <h2 class="day-heading" id="day-heading">Loading schedule…</h2>
+          <p class="day-meta" id="day-meta"></p>
+        </div>
+
+        <div class="sessions-list" id="sessions-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
