@@ -45,16 +45,19 @@ test('formats session start times cleanly in 24-hour format', () => {
 });
 
 test('computes NEXT UP, FINAL RESULTS, and LIVE session badges', () => {
-  const now = new Date('2026-12-15T11:40:00Z');
+  const now = new Date('2026-12-15T17:30:00Z');
   const nextUpId = findNextUpSessionId(schedule.days, now);
-  assert.equal(nextUpId, '2026-12-15-afternoon');
+  assert.equal(nextUpId, '2026-12-15-evening');
 
   const dec15 = schedule.days.find((d) => d.date === '2026-12-15');
   assert.deepEqual(getSessionBadge(dec15.sessions[0], nextUpId), {
+    label: 'FINAL RESULTS',
+    variant: 'final',
+  });
+  assert.deepEqual(getSessionBadge(dec15.sessions[1], nextUpId), {
     label: 'NEXT UP',
     variant: 'next-up',
   });
-  assert.equal(getSessionBadge(dec15.sessions[1], nextUpId), null);
 
   const dec13 = schedule.days.find((d) => d.date === '2026-12-13');
   assert.deepEqual(getSessionBadge(dec13.sessions[0], nextUpId), {
