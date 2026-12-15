@@ -1,0 +1,43 @@
+name: Sync DartsAPI Schedule
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-dartsapi
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync results from DartsAPI
+        env:
+          DARTSAPI_KEY: ${{ secrets.DARTSAPI_KEY }}
+          DARTSAPI_BASE_URL: ${{ vars.DARTSAPI_BASE_URL }}
+          DARTSAPI_ENDPOINT: ${{ vars.DARTSAPI_ENDPOINT }}
+          DARTSAPI_AUTH_HEADER: ${{ vars.DARTSAPI_AUTH_HEADER }}
+        run: npm run sync
+
+      - name: Commit updated schedule
+        run: |
+          if [ -n "$(git status --porcelain data/schedule.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/schedule.json
+            git commit -m "Sync schedule and results from DartsAPI"
+            git push
+          fi
