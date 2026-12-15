@@ -102,9 +102,9 @@ test('merges DartsAPI v1 results in place while preserving seeds, order, and oth
       },
       {
         match_id: 'mt_wdc_2',
-        played_on: '2026-12-14',
-        started_at: '2026-12-14T13:05:00Z',
-        round: 'round_1',
+        played_on: '2026-12-20',
+        started_at: '2026-12-20T13:05:00Z',
+        round: 'round_2',
         winner: { name: 'Luke Humphries', score: 3 },
         loser: { name: 'Thibault Tricole', score: 0 },
         result_status: 'final',
@@ -134,14 +134,14 @@ test('merges DartsAPI v1 results in place while preserving seeds, order, and oth
   assert.equal(claytonMatch.away.name, 'Joe Hunt');
   assert.equal(claytonMatch.away.sets, 3);
 
-  // Dec 14 afternoon fills its first TBD slot without adding MODUS matches.
-  const dec14Afternoon = merged.days
-    .find((d) => d.date === '2026-12-14')
+  // Dec 20 afternoon fills its first TBD slot without adding MODUS matches.
+  const dec20Afternoon = merged.days
+    .find((d) => d.date === '2026-12-20')
     .sessions.find((s) => s.period === 'afternoon');
-  assert.equal(dec14Afternoon.matches[0].home.name, 'Luke Humphries');
-  assert.equal(dec14Afternoon.matches[0].home.sets, 3);
-  assert.equal(dec14Afternoon.matches[0].away.name, 'Thibault Tricole');
-  assert.equal(dec14Afternoon.matches[0].away.sets, 0);
+  assert.equal(dec20Afternoon.matches[0].home.name, 'Luke Humphries');
+  assert.equal(dec20Afternoon.matches[0].home.sets, 3);
+  assert.equal(dec20Afternoon.matches[0].away.name, 'Thibault Tricole');
+  assert.equal(dec20Afternoon.matches[0].away.sets, 0);
 
   // Rest days and untouched sessions remain intact.
   const dec31 = merged.days.find((d) => d.date === '2026-12-31');
