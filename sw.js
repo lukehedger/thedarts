@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'thedarts-v1';
+const CACHE_VERSION = 'thedarts-v2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const DATA_CACHE = `${CACHE_VERSION}-data`;
 

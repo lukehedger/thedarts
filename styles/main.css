@@ -55,11 +55,12 @@ body {
   min-height: 100dvh;
   background-color: var(--bg);
   color: var(--text-primary);
+  /* Add extra clearance when safe-area-inset-top is non-zero (e.g. cached iOS black-translucent PWAs) so the title clears iOS's top status-bar blur. */
   padding:
-    max(16px, env(safe-area-inset-top))
-    max(16px, env(safe-area-inset-right))
-    max(36px, env(safe-area-inset-bottom))
-    max(16px, env(safe-area-inset-left));
+    calc(16px + env(safe-area-inset-top, 0px) + min(20px, env(safe-area-inset-top, 0px)))
+    max(16px, env(safe-area-inset-right, 0px))
+    max(36px, env(safe-area-inset-bottom, 0px))
+    max(16px, env(safe-area-inset-left, 0px));
 }
 
 button {
