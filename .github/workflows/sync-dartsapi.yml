@@ -2,14 +2,8 @@ name: Sync DartsAPI Schedule
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
-    inputs:
-      debug:
-        description: 'Inspect DartsAPI responses without writing schedule.json'
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -35,7 +29,6 @@ jobs:
           DARTSAPI_KEY: ${{ secrets.DARTSAPI_KEY }}
           DARTSAPI_BASE_URL: ${{ vars.DARTSAPI_BASE_URL }}
           DARTSAPI_AUTH_HEADER: ${{ vars.DARTSAPI_AUTH_HEADER }}
-          DARTSAPI_DEBUG: ${{ inputs.debug }}
         run: npm run sync
 
       - name: Commit updated schedule

@@ -10,7 +10,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mergeDartsApiResults } from '../src/lib/dartsapi-adapter.js';
+import {
+  findWorldChampionshipEvent,
+  isWorldDartsChampionshipEvent,
+  mergeDartsApiResults,
+} from '../src/lib/dartsapi-adapter.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SCHEDULE_PATH = resolve(__dirname, '../data/schedule.json');
@@ -23,7 +27,6 @@ if (!apiKey) {
 
 const baseUrl = (process.env.DARTSAPI_BASE_URL?.trim() || 'https://api.dartsapi.com').replace(/\/+$/, '');
 const authHeader = process.env.DARTSAPI_AUTH_HEADER?.trim() || 'Authorization';
-const debug = process.env.DARTSAPI_DEBUG === 'true' || process.env.DARTSAPI_DEBUG === '1';
 
 const headers = {
   Accept: 'application/json',
@@ -43,86 +46,148 @@ async function apiGet(path) {
   return { ok: res.ok, status: res.status, url, json, text };
 }
 
-function summarize(label, res) {
-  const data = res.json?.data;
-  const count = Array.isArray(data) ? data.length : (data ? 1 : 0);
-  console.log(`[${label}] HTTP ${res.status} (${count} items)`);
-  if (!res.ok) {
-    console.log('  error:', JSON.stringify(res.json?.error || res.text.slice(0, 300)));
-    return;
+async function fetchPaginated(initialPath, maxPages = 5) {
+  const items = [];
+  let cursor = null;
+  let plan = null;
+  let lastStatus = 0;
+
+  for (let page = 0; page < maxPages; page++) {
+    const sep = initialPath.includes('?') ? '&' : '?';
+    const path = cursor ? `${initialPath}${sep}cursor=${encodeURIComponent(cursor)}` : initialPath;
+    const res = await apiGet(path);
+    lastStatus = res.status;
+
+    if (!res.ok) {
+      return {
+        ok: false,
+        status: res.status,
+        plan,
+        items,
+        error: res.json?.error || res.text.slice(0, 200),
+      };
+    }
+
+    if (res.json?.meta?.plan) {
+      plan = res.json.meta.plan;
+    }
+
+    if (Array.isArray(res.json?.data)) {
+      items.push(...res.json.data);
+    }
+
+    cursor = res.json?.meta?.next_cursor || null;
+    if (!cursor) break;
   }
-  if (res.json?.meta) {
-    console.log('  meta:', JSON.stringify(res.json.meta));
-  }
-  if (Array.isArray(data)) {
-    console.log('  sample[0..2]:', JSON.stringify(data.slice(0, 3), null, 2));
-  } else if (data) {
-    console.log('  data:', JSON.stringify(data, null, 2).slice(0, 2000));
-  }
+
+  return { ok: true, status: lastStatus, plan, items, error: null };
 }
 
-async function logManualSections() {
-  try {
-    const res = await fetch('https://dartsapi.com/documentation/manual.md');
-    if (!res.ok) return;
-    const md = await res.text();
-    const sections = md.split(/(?=^##\s+)/m);
-    for (const sec of sections) {
-      const heading = sec.split('\n')[0] || '';
-      if (/results|fixtures|live|calendar|editions|major-editions|order-of-merit|pagination|authentication/i.test(heading)) {
-        console.log('\n=== MANUAL SECTION ===\n' + sec.slice(0, 3500));
-      }
-    }
-  } catch (err) {
-    console.error('Could not fetch manual.md:', err.message);
+function summarizeEvents(records) {
+  const counts = new Map();
+  for (const record of records) {
+    const ev = record?.event;
+    const label = ev
+      ? `${ev.name || 'Unnamed'} [${ev.organiser || 'unknown'}/${ev.tier || 'unknown'}/${ev.event_id || 'no-id'}]`
+      : 'No event metadata';
+    counts.set(label, (counts.get(label) || 0) + 1);
   }
+  return [...counts.entries()].map(([label, count]) => `${label} (${count})`);
 }
 
 async function main() {
   const baseRaw = await readFile(SCHEDULE_PATH, 'utf8');
   const baseSchedule = JSON.parse(baseRaw);
 
-  const usage = await apiGet('/v1/usage');
-  summarize('usage', usage);
+  const firstDate = baseSchedule.days[0]?.date || '2026-12-11';
+  const lastDate = baseSchedule.days[baseSchedule.days.length - 1]?.date || '2027-01-03';
 
-  const calendar = await apiGet('/v1/calendar?from=2026-12-01&to=2027-01-10');
-  summarize('calendar', calendar);
+  let targetEventId = baseSchedule.tournament?.dartsApiEventId || null;
 
-  const majorEditions = await apiGet('/v1/major-editions/2026');
-  summarize('major-editions/2026', majorEditions);
+  // Discover PDC World Darts Championship event_id once via /v1/calendar.
+  if (!targetEventId) {
+    const calendar = await fetchPaginated(`/v1/calendar?from=2026-12-01&to=2027-01-10`, 2);
+    if (calendar.ok) {
+      console.log(
+        `[calendar] HTTP ${calendar.status} (${calendar.items.length} events):`,
+        calendar.items.map((e) => `${e.name} [${e.organiser}/${e.tier}/${e.event_id}]`).join('; ')
+      );
+      const found = findWorldChampionshipEvent(calendar.items);
+      if (found?.event_id) {
+        targetEventId = found.event_id;
+        console.log(`[calendar] Matched World Darts Championship event: ${found.name} (${targetEventId})`);
+      }
+    } else {
+      console.warn(`[calendar] HTTP ${calendar.status}:`, JSON.stringify(calendar.error));
+    }
+  }
 
-  const majorEditions2027 = await apiGet('/v1/major-editions/2027');
-  summarize('major-editions/2027', majorEditions2027);
+  // Primary call: /v1/results (returns yesterday UTC on Free key, full tournament window on paid plans).
+  const resultsPath = targetEventId
+    ? `/v1/results?event_id=${encodeURIComponent(targetEventId)}&from=${firstDate}&to=${lastDate}&limit=100`
+    : `/v1/results?from=${firstDate}&to=${lastDate}&limit=100`;
 
-  const fixtures = await apiGet('/v1/fixtures?limit=50');
-  summarize('fixtures', fixtures);
+  const results = await fetchPaginated(resultsPath, 5);
+  if (!results.ok) {
+    console.error(`[results] HTTP ${results.status}:`, JSON.stringify(results.error));
+    process.exit(1);
+  }
+  console.log(`[results] HTTP ${results.status} (${results.items.length} items, plan=${results.plan || 'unknown'})`);
 
-  const results = await apiGet('/v1/results?from=2026-12-11&to=2027-01-03&limit=50');
-  summarize('results', results);
+  const combined = [...results.items];
 
-  const yesterday = await apiGet('/v1/results/yesterday?limit=50');
-  summarize('results/yesterday', yesterday);
+  // Paid plans unlock upcoming fixtures and live in-play matches automatically.
+  if (results.plan && results.plan !== 'free') {
+    const fixturesPath = targetEventId
+      ? `/v1/fixtures?event_id=${encodeURIComponent(targetEventId)}&from=${firstDate}&to=${lastDate}&limit=100`
+      : `/v1/fixtures?from=${firstDate}&to=${lastDate}&limit=100`;
 
-  const live = await apiGet('/v1/live');
-  summarize('live', live);
+    const fixtures = await fetchPaginated(fixturesPath, 5);
+    if (fixtures.ok) {
+      console.log(`[fixtures] HTTP ${fixtures.status} (${fixtures.items.length} items)`);
+      combined.push(...fixtures.items);
+    } else if (fixtures.status !== 402) {
+      console.warn(`[fixtures] HTTP ${fixtures.status}:`, JSON.stringify(fixtures.error));
+    }
 
-  if (debug) {
-    await logManualSections();
+    const live = await fetchPaginated('/v1/live', 1);
+    if (live.ok) {
+      console.log(`[live] HTTP ${live.status} (${live.items.length} items)`);
+      combined.push(...live.items);
+    } else if (live.status !== 402) {
+      console.warn(`[live] HTTP ${live.status}:`, JSON.stringify(live.error));
+    }
+  }
+
+  if (combined.length > 0) {
+    console.log('[events]', summarizeEvents(combined).join('; '));
+  }
+
+  const wdcMatches = combined.filter((m) => isWorldDartsChampionshipEvent(m?.event, targetEventId));
+  console.log(`[filter] Matched ${wdcMatches.length} of ${combined.length} records for PDC World Darts Championship`);
+
+  const merged = mergeDartsApiResults(baseSchedule, combined, new Date().toISOString(), {
+    filterWorldChampionship: true,
+    targetEventId,
+  });
+
+  if (targetEventId) {
+    merged.tournament = {
+      ...merged.tournament,
+      dartsApiEventId: targetEventId,
+    };
+  }
+
+  const daysChanged = JSON.stringify(baseSchedule.days) !== JSON.stringify(merged.days);
+  const eventIdChanged = (baseSchedule.tournament?.dartsApiEventId || null) !== (merged.tournament?.dartsApiEventId || null);
+
+  if (!daysChanged && !eventIdChanged) {
+    console.log('No schedule changes detected; data/schedule.json left unchanged.');
     return;
   }
 
-  const combined = [
-    ...(Array.isArray(results.json?.data) ? results.json.data : []),
-    ...(Array.isArray(yesterday.json?.data) ? yesterday.json.data : []),
-    ...(Array.isArray(fixtures.json?.data) ? fixtures.json.data : []),
-    ...(Array.isArray(live.json?.data) ? live.json.data : []),
-  ];
-
-  if (combined.length > 0) {
-    const merged = mergeDartsApiResults(baseSchedule, combined);
-    await writeFile(SCHEDULE_PATH, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
-    console.log(`Merged ${combined.length} raw records into data/schedule.json`);
-  }
+  await writeFile(SCHEDULE_PATH, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
+  console.log(`Updated data/schedule.json (daysChanged=${daysChanged}, eventIdChanged=${eventIdChanged}).`);
 }
 
 main().catch((err) => {
