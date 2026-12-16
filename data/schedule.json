@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-15T16:41:18.017Z",
+  "lastSyncedAt": "2026-12-16T07:51:42.994Z",
   "source": "dartsapi",
   "days": [
     {
@@ -516,58 +516,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Cristo Reyes",
                 "seed": null,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Archie Self",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "James Hurrell",
                 "seed": null,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Charlie Manby",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Jonny Clayton",
                 "seed": 5,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Joe Hunt",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Damon Heta",
                 "seed": 22,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Anton Ostlund",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             }
           ]
