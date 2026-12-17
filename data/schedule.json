@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-16T07:51:42.994Z",
+  "lastSyncedAt": "2026-12-17T11:22:23.491Z",
   "source": "dartsapi",
   "days": [
     {
@@ -589,58 +589,72 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Sebastian Bialecki",
                 "seed": null,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Christian Perez",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Rob Owen",
                 "seed": null,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "David Cameron",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Kevin Doets",
                 "seed": 17,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Dawid Herberg",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Josh Rock",
                 "seed": 13,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Adam Gawlas",
                 "seed": null,
-                "sets": null
+                "sets": 3
+              }
+            },
+            {
+              "order": 5,
+              "status": "final",
+              "home": {
+                "name": "Robert Owen",
+                "seed": null,
+                "sets": 3
+              },
+              "away": {
+                "name": "Dave Cameron",
+                "seed": null,
+                "sets": 0
               }
             }
           ]
@@ -654,58 +668,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Karel Sedlacek",
                 "seed": null,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "David Munyua",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Raymond van Barneveld",
                 "seed": null,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Gemma Hayter",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Luke Humphries",
                 "seed": 4,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Owen Bates",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Niko Springer",
                 "seed": 30,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Tom Bissell",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             }
           ]
