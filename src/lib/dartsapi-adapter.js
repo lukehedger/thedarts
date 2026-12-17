@@ -14,14 +14,147 @@ function parseNumberOrNull(value) {
   return Number.isFinite(n) ? n : null;
 }
 
+const SPECIAL_CHAR_MAP = {
+  ł: 'l',
+  ø: 'o',
+  đ: 'd',
+  ð: 'd',
+  ß: 'ss',
+  æ: 'ae',
+  œ: 'oe',
+  þ: 'th',
+};
+
+const GIVEN_NAME_GROUPS = [
+  ['rob', 'robbie', 'robby', 'bob', 'bobby', 'robert'],
+  ['dave', 'davy', 'davey', 'david', 'dawid'],
+  ['mike', 'mikey', 'mick', 'micky', 'mickey', 'michael', 'micheal'],
+  ['chris', 'christopher', 'kristopher'],
+  ['jim', 'jimmy', 'jamie', 'james'],
+  ['cam', 'cameron'],
+  ['tom', 'tommy', 'thomas'],
+  ['dan', 'danny', 'daniel'],
+  ['matt', 'matty', 'matthew'],
+  ['joe', 'joey', 'joseph', 'josef'],
+  ['josh', 'joshua'],
+  ['jon', 'jonny', 'johnny', 'john', 'jonathan', 'johnathan'],
+  ['greg', 'gregory'],
+  ['steve', 'stevie', 'stephen', 'steven'],
+  ['rich', 'richie', 'ritchie', 'rick', 'ricky', 'richard'],
+  ['ben', 'benny', 'benjamin'],
+  ['alex', 'alexander', 'aleksander', 'aleksandr'],
+  ['will', 'willie', 'willy', 'bill', 'billy', 'william'],
+  ['fred', 'freddie', 'freddy', 'frederick', 'frederik'],
+  ['andy', 'andrew'],
+  ['pete', 'peter'],
+  ['nick', 'nicky', 'nico', 'niko', 'nicholas', 'nicolas', 'nikolas'],
+  ['tony', 'anthony', 'antony'],
+  ['sam', 'sammy', 'samuel'],
+  ['pat', 'paddy', 'patrick'],
+  ['ed', 'eddie', 'eddy', 'ted', 'teddy', 'edward'],
+  ['max', 'maximilian'],
+  ['jeff', 'jeffrey', 'geoff', 'geoffrey'],
+  ['brad', 'bradley'],
+  ['gabe', 'gabriel'],
+  ['ray', 'raymond'],
+  ['charlie', 'chas', 'chuck', 'charles'],
+  ['mal', 'malcolm'],
+  ['lukas', 'lucas'],
+  ['ken', 'kenny', 'kenneth'],
+  ['phil', 'phill', 'philip', 'phillip'],
+  ['tim', 'timmy', 'timothy'],
+  ['ron', 'ronnie', 'ronny', 'ronald'],
+  ['don', 'donnie', 'donny', 'donald'],
+  ['gary', 'garry'],
+  ['alan', 'allan', 'allen'],
+  ['daryl', 'darryl'],
+  ['vicky', 'vicki', 'victoria'],
+  ['rudie', 'rudy', 'rudolf'],
+  ['nath', 'nate', 'nathan', 'nathaniel'],
+  ['seb', 'sebastian'],
+  ['cal', 'callan'],
+  ['wes', 'wessel', 'wesley'],
+  ['harry', 'harold'],
+  ['marty', 'martin'],
+  ['bernie', 'bernard'],
+  ['daz', 'darren'],
+  ['gezzy', 'gerwyn'],
+  ['si', 'simon'],
+  ['stu', 'stuart'],
+  ['terry', 'terence', 'terrence'],
+  ['vince', 'vincent'],
+  ['jermain', 'jermaine'],
+];
+
+const GIVEN_NAME_CANONICAL = new Map();
+for (const group of GIVEN_NAME_GROUPS) {
+  const canonical = group[group.length - 1];
+  for (const variant of group) {
+    GIVEN_NAME_CANONICAL.set(variant, canonical);
+  }
+}
+
 export function normalizePlayerKey(name) {
   if (!name || typeof name !== 'string') return '';
   return name
+    .toLowerCase()
+    .replace(/[łøđðßæœþ]/g, (ch) => SPECIAL_CHAR_MAP[ch] || ch)
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
+    .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
+}
+
+function areEquivalentFirstNames(firstA, firstB) {
+  if (firstA === firstB) return true;
+  const canonA = GIVEN_NAME_CANONICAL.get(firstA) ?? firstA;
+  const canonB = GIVEN_NAME_CANONICAL.get(firstB) ?? firstB;
+  if (canonA === canonB) return true;
+  const [short, long] = firstA.length <= firstB.length ? [firstA, firstB] : [firstB, firstA];
+  if (short.length >= 3 && long.startsWith(short)) return true;
+  if (short.length === 1 && long.startsWith(short)) return true;
+  return false;
+}
+
+function isTokenSuffix(shorter, longer) {
+  if (shorter.length === 0 || shorter.length >= longer.length) return false;
+  const offset = longer.length - shorter.length;
+  for (let i = 0; i < shorter.length; i++) {
+    if (shorter[i] !== longer[offset + i]) return false;
+  }
+  return true;
+}
+
+export function areSamePlayer(nameA, nameB) {
+  const keyA = normalizePlayerKey(nameA);
+  const keyB = normalizePlayerKey(nameB);
+  if (!keyA || !keyB) return false;
+  if (keyA === keyB) return true;
+
+  const tokensA = keyA.split(' ');
+  const tokensB = keyB.split(' ');
+  if (tokensA.length < 2 || tokensB.length < 2) return false;
+
+  if (
+    tokensA.length === tokensB.length &&
+    [...tokensA].sort().join(' ') === [...tokensB].sort().join(' ')
+  ) {
+    return true;
+  }
+
+  const restA = tokensA.slice(1);
+  const restB = tokensB.slice(1);
+  const surnameA = restA.join(' ');
+  const surnameB = restB.join(' ');
+  const sameSurname =
+    surnameA === surnameB ||
+    surnameA.replace(/ /g, '') === surnameB.replace(/ /g, '') ||
+    (tokensA[tokensA.length - 1] === tokensB[tokensB.length - 1] &&
+      (isTokenSuffix(restA, restB) || isTokenSuffix(restB, restA)));
+
+  if (!sameSurname) return false;
+  return areEquivalentFirstNames(tokensA[0], tokensB[0]);
 }
 
 export function isWorldDartsChampionshipEvent(event, targetEventId = null) {
@@ -208,8 +341,8 @@ function inferPeriod(raw, isoTimestamp) {
   if (explicit.includes('evening') || explicit.includes('night')) return 'evening';
   if (isoTimestamp) {
     const hour = new Date(isoTimestamp).getUTCHours();
-    // Afternoon starts ~12:30 UTC (finishes ~16:30); evening starts ~19:00 UTC (can run past midnight)
-    return hour >= 10 && hour < 17 ? 'afternoon' : 'evening';
+    // Afternoon starts ~12:30 UTC (can overrun past 17:00); evening starts ~19:00 UTC (can run past midnight)
+    return hour >= 10 && hour < 18 ? 'afternoon' : 'evening';
   }
   return null;
 }
@@ -280,27 +413,155 @@ export function normalizeDartsApiMatch(raw, index = 0) {
   };
 }
 
+function lastToken(name) {
+  const key = normalizePlayerKey(name);
+  if (!key) return '';
+  const parts = key.split(' ');
+  return parts[parts.length - 1];
+}
+
+function levenshtein(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  const curr = new Array(b.length + 1);
+  for (let i = 1; i <= a.length; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+    }
+    for (let j = 0; j <= b.length; j++) prev[j] = curr[j];
+  }
+  return prev[b.length];
+}
+
+function areSimilarOpponent(nameA, nameB) {
+  if (areSamePlayer(nameA, nameB)) return true;
+  const lastA = lastToken(nameA);
+  const lastB = lastToken(nameB);
+  if (!lastA || !lastB) return false;
+  if (lastA === lastB) return true;
+  const minLen = Math.min(lastA.length, lastB.length);
+  if (minLen >= 4) {
+    const maxDist = minLen >= 6 ? 2 : 1;
+    if (levenshtein(lastA, lastB) <= maxDist) return true;
+  }
+  return false;
+}
+
+function hasSameFinalScore(existing, incoming, direction) {
+  if (existing?.status !== 'final' || incoming?.status !== 'final') return false;
+  const srcHome = direction === 'swapped' ? incoming.away : incoming.home;
+  const srcAway = direction === 'swapped' ? incoming.home : incoming.away;
+  return (
+    typeof existing.home?.sets === 'number' &&
+    typeof existing.away?.sets === 'number' &&
+    existing.home.sets === srcHome?.sets &&
+    existing.away.sets === srcAway?.sets
+  );
+}
+
 function samePair(existingMatch, incomingMatch) {
-  const eHome = normalizePlayerKey(existingMatch.home?.name);
-  const eAway = normalizePlayerKey(existingMatch.away?.name);
-  const iHome = normalizePlayerKey(incomingMatch.home?.name);
-  const iAway = normalizePlayerKey(incomingMatch.away?.name);
+  const eHome = existingMatch?.home?.name;
+  const eAway = existingMatch?.away?.name;
+  const iHome = incomingMatch?.home?.name;
+  const iAway = incomingMatch?.away?.name;
 
   if (!eHome || !eAway || !iHome || !iAway) return null;
-  if (eHome === iHome && eAway === iAway) return 'direct';
-  if (eHome === iAway && eAway === iHome) return 'swapped';
+  if (areSamePlayer(eHome, iHome) && areSamePlayer(eAway, iAway)) return 'direct';
+  if (areSamePlayer(eHome, iAway) && areSamePlayer(eAway, iHome)) return 'swapped';
   return null;
+}
+
+function samePairLoose(existingMatch, incomingMatch) {
+  const eHome = existingMatch?.home?.name;
+  const eAway = existingMatch?.away?.name;
+  const iHome = incomingMatch?.home?.name;
+  const iAway = incomingMatch?.away?.name;
+
+  if (!eHome || !eAway || !iHome || !iAway) return null;
+
+  if (
+    (areSamePlayer(eHome, iHome) && areSimilarOpponent(eAway, iAway)) ||
+    (areSamePlayer(eAway, iAway) && areSimilarOpponent(eHome, iHome)) ||
+    (hasSameFinalScore(existingMatch, incomingMatch, 'direct') &&
+      (areSamePlayer(eHome, iHome) || areSamePlayer(eAway, iAway)))
+  ) {
+    return 'direct';
+  }
+
+  if (
+    (areSamePlayer(eHome, iAway) && areSimilarOpponent(eAway, iHome)) ||
+    (areSamePlayer(eAway, iHome) && areSimilarOpponent(eHome, iAway)) ||
+    (hasSameFinalScore(existingMatch, incomingMatch, 'swapped') &&
+      (areSamePlayer(eHome, iAway) || areSamePlayer(eAway, iHome)))
+  ) {
+    return 'swapped';
+  }
+
+  const eHomeLast = lastToken(eHome);
+  const eAwayLast = lastToken(eAway);
+  const iHomeLast = lastToken(iHome);
+  const iAwayLast = lastToken(iAway);
+  if (eHomeLast.length >= 4 && eAwayLast.length >= 4) {
+    if (eHomeLast === iHomeLast && eAwayLast === iAwayLast) return 'direct';
+    if (eHomeLast === iAwayLast && eAwayLast === iHomeLast) return 'swapped';
+  }
+
+  return null;
+}
+
+function findMatchingMatchInDay(day, incomingMatch) {
+  for (const session of day.sessions ?? []) {
+    for (let i = 0; i < session.matches.length; i++) {
+      const direction = samePair(session.matches[i], incomingMatch);
+      if (direction) return { session, index: i, direction };
+    }
+  }
+  for (const session of day.sessions ?? []) {
+    for (let i = 0; i < session.matches.length; i++) {
+      const direction = samePairLoose(session.matches[i], incomingMatch);
+      if (direction) return { session, index: i, direction };
+    }
+  }
+  return null;
+}
+
+function findMatchingMatchInAdjacentDays(days, dayIndex, incomingMatch) {
+  for (const offset of [-1, 1]) {
+    const adjacent = days[dayIndex + offset];
+    if (!adjacent || adjacent.rest) continue;
+    for (const session of adjacent.sessions ?? []) {
+      for (let i = 0; i < session.matches.length; i++) {
+        const direction = samePair(session.matches[i], incomingMatch);
+        if (direction) return { session, index: i, direction };
+      }
+    }
+  }
+  return null;
+}
+
+function dayContainsPlayer(day, playerName) {
+  if (!playerName) return false;
+  for (const session of day.sessions ?? []) {
+    for (const match of session.matches ?? []) {
+      if (areSamePlayer(match.home?.name, playerName) || areSamePlayer(match.away?.name, playerName)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 function applyMatchUpdate(existing, incoming, direction) {
   const srcHome = direction === 'swapped' ? incoming.away : incoming.home;
   const srcAway = direction === 'swapped' ? incoming.home : incoming.away;
 
-  // Never downgrade a final match back to scheduled/tbd.
-  const status =
-    existing.status === 'final' && incoming.status !== 'final'
-      ? 'final'
-      : incoming.status;
+  // Never downgrade a final match back to live/scheduled/tbd.
+  const keepExistingFinal = existing.status === 'final' && incoming.status !== 'final';
+  const status = keepExistingFinal ? 'final' : incoming.status;
 
   return {
     order: existing.order,
@@ -308,14 +569,44 @@ function applyMatchUpdate(existing, incoming, direction) {
     home: {
       name: existing.home?.name || srcHome.name,
       seed: existing.home?.seed ?? srcHome.seed ?? null,
-      sets: srcHome.sets ?? existing.home?.sets ?? null,
+      sets: keepExistingFinal
+        ? (existing.home?.sets ?? srcHome.sets ?? null)
+        : (srcHome.sets ?? existing.home?.sets ?? null),
     },
     away: {
       name: existing.away?.name || srcAway.name,
       seed: existing.away?.seed ?? srcAway.seed ?? null,
-      sets: srcAway.sets ?? existing.away?.sets ?? null,
+      sets: keepExistingFinal
+        ? (existing.away?.sets ?? srcAway.sets ?? null)
+        : (srcAway.sets ?? existing.away?.sets ?? null),
     },
   };
+}
+
+const STATUS_PRIORITY = { final: 3, live: 2, scheduled: 1, tbd: 0 };
+
+function deduplicateIncomingByMatchId(items) {
+  const byId = new Map();
+  const result = [];
+  for (const item of items) {
+    if (!item.matchId) {
+      result.push(item);
+      continue;
+    }
+    const existingIdx = byId.get(item.matchId);
+    if (existingIdx === undefined) {
+      byId.set(item.matchId, result.length);
+      result.push(item);
+      continue;
+    }
+    const existing = result[existingIdx];
+    const incomingRank = STATUS_PRIORITY[item.match.status] ?? 0;
+    const existingRank = STATUS_PRIORITY[existing.match.status] ?? 0;
+    if (incomingRank > existingRank) {
+      result[existingIdx] = item;
+    }
+  }
+  return result;
 }
 
 export function mergeDartsApiResults(
@@ -339,6 +630,7 @@ export function mergeDartsApiResults(
   rawMatches.forEach((raw, idx) => {
     const normalized = normalizeDartsApiMatch(raw, idx);
     if (!normalized.dateKey) return;
+    if (!normalized.match.home.name && !normalized.match.away.name) return;
 
     if (seedByPlayer) {
       const hSeed = seedByPlayer.get(normalizePlayerKey(normalized.match.home.name));
@@ -357,10 +649,13 @@ export function mergeDartsApiResults(
     byDay.get(normalized.dateKey).push(normalized);
   });
 
-  for (const day of cloned.days) {
+  for (let dayIdx = 0; dayIdx < cloned.days.length; dayIdx++) {
+    const day = cloned.days[dayIdx];
     if (day.rest) continue;
-    const dayIncoming = byDay.get(day.date);
-    if (!dayIncoming || dayIncoming.length === 0) continue;
+    const rawDayIncoming = byDay.get(day.date);
+    if (!rawDayIncoming || rawDayIncoming.length === 0) continue;
+
+    const dayIncoming = deduplicateIncomingByMatchId(rawDayIncoming);
 
     // Sort chronologically when timestamps exist, otherwise preserve explicit order.
     dayIncoming.sort((a, b) => {
@@ -372,36 +667,54 @@ export function mergeDartsApiResults(
 
     const unmatched = [];
 
-    // Pass 1: match incoming records directly against existing named fixtures in any session of this day.
+    // Pass 1: match incoming records against existing named fixtures in any session of this day.
     for (const item of dayIncoming) {
-      let matched = false;
-      for (const session of day.sessions) {
-        for (let i = 0; i < session.matches.length; i++) {
-          const direction = samePair(session.matches[i], item.match);
-          if (direction) {
-            session.matches[i] = applyMatchUpdate(session.matches[i], item.match, direction);
-            matched = true;
-            break;
-          }
-        }
-        if (matched) break;
-      }
-      if (!matched) {
+      const hit = findMatchingMatchInDay(day, item.match);
+      if (hit) {
+        hit.session.matches[hit.index] = applyMatchUpdate(
+          hit.session.matches[hit.index],
+          item.match,
+          hit.direction
+        );
+      } else {
         unmatched.push(item);
       }
     }
 
-    // Pass 2: fill TBD slots (or append) in the inferred session for unmatched records.
+    // Pass 2: fill TBD slots (or append) in the inferred session for unmatched records,
+    // re-checking against already-placed matches to prevent duplicate entries.
     for (const item of unmatched) {
-      let targetSession = item.period
+      const sameDayHit = findMatchingMatchInDay(day, item.match);
+      if (sameDayHit) {
+        sameDayHit.session.matches[sameDayHit.index] = applyMatchUpdate(
+          sameDayHit.session.matches[sameDayHit.index],
+          item.match,
+          sameDayHit.direction
+        );
+        continue;
+      }
+
+      const adjacentHit = findMatchingMatchInAdjacentDays(cloned.days, dayIdx, item.match);
+      if (adjacentHit) {
+        adjacentHit.session.matches[adjacentHit.index] = applyMatchUpdate(
+          adjacentHit.session.matches[adjacentHit.index],
+          item.match,
+          adjacentHit.direction
+        );
+        continue;
+      }
+
+      const preferredSession = item.period
         ? day.sessions.find((s) => s.period === item.period)
         : null;
+      const anyTbdSession = day.sessions.find((s) => s.matches.some((m) => m.status === 'tbd'));
 
-      if (!targetSession) {
-        targetSession =
-          day.sessions.find((s) => s.matches.some((m) => m.status === 'tbd')) ??
-          day.sessions[0];
-      }
+      const targetSession =
+        (preferredSession?.matches.some((m) => m.status === 'tbd') ? preferredSession : null) ??
+        anyTbdSession ??
+        preferredSession ??
+        day.sessions[0];
+
       if (!targetSession) continue;
 
       const tbdIndex = targetSession.matches.findIndex((m) => m.status === 'tbd');
@@ -410,7 +723,10 @@ export function mergeDartsApiResults(
           ...item.match,
           order: targetSession.matches[tbdIndex].order,
         };
-      } else {
+      } else if (
+        !dayContainsPlayer(day, item.match.home?.name) &&
+        !dayContainsPlayer(day, item.match.away?.name)
+      ) {
         targetSession.matches.push({
           ...item.match,
           order: targetSession.matches.length + 1,

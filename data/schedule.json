@@ -642,20 +642,6 @@
                 "seed": null,
                 "sets": 3
               }
-            },
-            {
-              "order": 5,
-              "status": "final",
-              "home": {
-                "name": "Robert Owen",
-                "seed": null,
-                "sets": 3
-              },
-              "away": {
-                "name": "Dave Cameron",
-                "seed": null,
-                "sets": 0
-              }
             }
           ]
         },

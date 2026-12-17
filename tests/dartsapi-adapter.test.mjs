@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
+  areSamePlayer,
   findWorldChampionshipEvent,
   isWorldDartsChampionshipEvent,
   mergeDartsApiResults,
@@ -149,4 +150,157 @@ test('merges DartsAPI v1 results in place while preserving seeds, order, and oth
 
   const jan3 = merged.days.find((d) => d.date === '2027-01-03');
   assert.equal(jan3.sessions[0].note, 'The two finalists are decided on Saturday night.');
+});
+
+test('matches player name variants without confusing distinct players sharing a surname', () => {
+  assert.equal(areSamePlayer('Rob Owen', 'Robert Owen'), true);
+  assert.equal(areSamePlayer('David Cameron', 'Dave Cameron'), true);
+  assert.equal(areSamePlayer('Sebastian Bialecki', 'Sebastian Białecki'), true);
+  assert.equal(areSamePlayer('Kam Weng Cheng', 'Cheng Kam Weng'), true);
+  assert.equal(areSamePlayer("William O'Connor", 'William OConnor'), true);
+  assert.equal(areSamePlayer('Mike De Decker', 'Michael Dedecker'), true);
+
+  // Distinct players sharing a surname must never match.
+  assert.equal(areSamePlayer('Raymond Smith', 'Ross Smith'), false);
+  assert.equal(areSamePlayer('Michael Smith', 'Ross Smith'), false);
+  assert.equal(areSamePlayer('Michael Smith', 'Raymond Smith'), false);
+});
+
+test('deduplicates alias variants for the same match on scheduled and TBD days', () => {
+  const apiPayload = {
+    data: [
+      // Exact reproduction of Dec 16 afternoon duplicate: both canonical and alias records
+      {
+        match_id: 'mt_owen_1',
+        played_on: '2026-12-16',
+        started_at: '2026-12-16T13:15:00Z',
+        round: 'round_1',
+        winner: { name: 'Rob Owen', score: 3 },
+        loser: { name: 'David Cameron', score: 0 },
+        result_status: 'final',
+        event: { event_id: 'ev_N0V4RZ', name: 'World Championship', organiser: 'pdc', tier: 'majors' },
+      },
+      {
+        match_id: 'mt_owen_2',
+        played_on: '2026-12-16',
+        started_at: '2026-12-16T13:15:00Z',
+        round: 'round_1',
+        winner: { name: 'Robert Owen', score: 3 },
+        loser: { name: 'Dave Cameron', score: 0 },
+        result_status: 'final',
+        event: { event_id: 'ev_N0V4RZ', name: 'World Championship', organiser: 'pdc', tier: 'majors' },
+      },
+      // Surname typo on one opponent must still match in place rather than append
+      {
+        match_id: 'mt_doets_typo',
+        played_on: '2026-12-16',
+        started_at: '2026-12-16T14:00:00Z',
+        round: 'round_1',
+        winner: { name: 'Kevin Doets', score: 3 },
+        loser: { name: 'David Herburg', score: 0 },
+        result_status: 'final',
+        event: { event_id: 'ev_N0V4RZ', name: 'World Championship', organiser: 'pdc', tier: 'majors' },
+      },
+      // Duplicate alias records arriving on a TBD day must consume only one TBD slot
+      {
+        match_id: 'mt_r2_a',
+        played_on: '2026-12-20',
+        started_at: '2026-12-20T13:30:00Z',
+        round: 'round_2',
+        winner: { name: 'Rob Owen', score: 3 },
+        loser: { name: 'Kevin Doets', score: 1 },
+        result_status: 'final',
+        event: { event_id: 'ev_N0V4RZ', name: 'World Championship', organiser: 'pdc', tier: 'majors' },
+      },
+      {
+        match_id: 'mt_r2_b',
+        played_on: '2026-12-20',
+        started_at: '2026-12-20T13:30:00Z',
+        round: 'round_2',
+        winner: { name: 'Robert Owen', score: 3 },
+        loser: { name: 'Kevin Doets', score: 1 },
+        result_status: 'final',
+        event: { event_id: 'ev_N0V4RZ', name: 'World Championship', organiser: 'pdc', tier: 'majors' },
+      },
+      // Overlapping non-final fixture for the same TBD match must not downgrade or duplicate
+      {
+        match_id: 'mt_r2_live',
+        played_on: '2026-12-20',
+        started_at: '2026-12-20T13:30:00Z',
+        round: 'round_2',
+        home_player: { name: 'Rob Owen', sets: 1 },
+        away_player: { name: 'Kevin Doets', sets: 0 },
+        status: 'live',
+        event: { event_id: 'ev_N0V4RZ', name: 'World Championship', organiser: 'pdc', tier: 'majors' },
+      },
+      // Late-night UTC midnight rollover (Dec 16 evening match stamped as Dec 17)
+      {
+        match_id: 'mt_midnight',
+        played_on: '2026-12-17',
+        started_at: '2026-12-17T00:05:00Z',
+        round: 'round_1',
+        winner: { name: 'Niko Springer', score: 3 },
+        loser: { name: 'Tom Bissell', score: 2 },
+        result_status: 'final',
+        event: { event_id: 'ev_N0V4RZ', name: 'World Championship', organiser: 'pdc', tier: 'majors' },
+      },
+    ],
+  };
+
+  const merged = mergeDartsApiResults(baseSchedule, apiPayload, '2026-12-20T15:00:00Z', {
+    filterWorldChampionship: true,
+    targetEventId: 'ev_N0V4RZ',
+  });
+
+  const dec16Afternoon = merged.days
+    .find((d) => d.date === '2026-12-16')
+    .sessions.find((s) => s.period === 'afternoon');
+  assert.equal(dec16Afternoon.matches.length, 4);
+  assert.equal(dec16Afternoon.matches[1].home.name, 'Rob Owen');
+  assert.equal(dec16Afternoon.matches[1].away.name, 'David Cameron');
+  assert.equal(dec16Afternoon.matches[1].home.sets, 3);
+  assert.equal(dec16Afternoon.matches[1].away.sets, 0);
+
+  const dec17Afternoon = merged.days
+    .find((d) => d.date === '2026-12-17')
+    .sessions.find((s) => s.period === 'afternoon');
+  const dec17Evening = merged.days
+    .find((d) => d.date === '2026-12-17')
+    .sessions.find((s) => s.period === 'evening');
+  assert.equal(dec17Afternoon.matches.length, 4);
+  assert.equal(dec17Evening.matches.length, 4);
+
+  const dec20Afternoon = merged.days
+    .find((d) => d.date === '2026-12-20')
+    .sessions.find((s) => s.period === 'afternoon');
+  assert.equal(dec20Afternoon.matches.length, 4);
+  assert.equal(dec20Afternoon.matches[0].home.name, 'Rob Owen');
+  assert.equal(dec20Afternoon.matches[0].home.sets, 3);
+  assert.equal(dec20Afternoon.matches[0].away.name, 'Kevin Doets');
+  assert.equal(dec20Afternoon.matches[0].away.sets, 1);
+  assert.equal(dec20Afternoon.matches[0].status, 'final');
+  assert.equal(dec20Afternoon.matches[1].status, 'tbd');
+});
+
+test('data/schedule.json contains no duplicate matches in any day', () => {
+  for (const day of baseSchedule.days) {
+    if (day.rest) continue;
+    const seen = [];
+    for (const session of day.sessions) {
+      for (const match of session.matches) {
+        if (!match.home?.name || !match.away?.name) continue;
+        for (const prev of seen) {
+          const isDup =
+            (areSamePlayer(prev.home.name, match.home.name) && areSamePlayer(prev.away.name, match.away.name)) ||
+            (areSamePlayer(prev.home.name, match.away.name) && areSamePlayer(prev.away.name, match.home.name));
+          assert.equal(
+            isDup,
+            false,
+            `Duplicate match on ${day.date}: ${prev.home.name} v ${prev.away.name} and ${match.home.name} v ${match.away.name}`
+          );
+        }
+        seen.push(match);
+      }
+    }
+  }
 });
