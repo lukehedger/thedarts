@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-18T01:55:52.154Z",
+  "lastSyncedAt": "2026-12-19T03:50:10.770Z",
   "source": "dartsapi",
   "days": [
     {
@@ -865,58 +865,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Brendan Dolan",
                 "seed": null,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Ryuta Arihara",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Ryan Joyce",
                 "seed": 27,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Leon Weber",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Peter Wright",
                 "seed": null,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Henry Coates",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Martin Schindler",
                 "seed": 12,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Mario Vandenbogaerde",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             }
           ]
@@ -930,58 +930,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Mickey Mansell",
                 "seed": null,
-                "sets": null
+                "sets": 0
               },
               "away": {
                 "name": "Cam Crabtree",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Keane Barry",
                 "seed": null,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Fallon Sherrock",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Michael van Gerwen",
                 "seed": 6,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Jose Marques",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "William O'Connor",
                 "seed": 29,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Lihao Wen",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             }
           ]
