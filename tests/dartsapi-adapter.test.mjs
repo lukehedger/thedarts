@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { getPendingMatches } from '../src/lib/schedule.js';
 import {
   areSamePlayer,
   findWorldChampionshipEvent,
@@ -12,6 +13,20 @@ import {
 const baseSchedule = JSON.parse(
   await readFile(new URL('../data/schedule.json', import.meta.url), 'utf8')
 );
+
+function scheduleWithTbdSlots() {
+  const schedule = structuredClone(baseSchedule);
+  const day = schedule.days.find((d) => d.date === '2026-12-20');
+  for (const session of day.sessions) {
+    session.matches = session.matches.map(({ order }) => ({
+      order,
+      status: 'tbd',
+      home: { name: null, seed: null, sets: null },
+      away: { name: null, seed: null, sets: null },
+    }));
+  }
+  return schedule;
+}
 
 test('normalizes nested DartsAPI match objects with seeds and scores', () => {
   const normalized = normalizeDartsApiMatch({
@@ -114,7 +129,7 @@ test('merges DartsAPI v1 results in place while preserving seeds, order, and oth
     ],
   };
 
-  const merged = mergeDartsApiResults(baseSchedule, apiPayload, '2026-12-15T21:00:00Z', {
+  const merged = mergeDartsApiResults(scheduleWithTbdSlots(), apiPayload, '2026-12-15T21:00:00Z', {
     filterWorldChampionship: true,
     targetEventId: 'ev_wdc',
   });
@@ -247,7 +262,7 @@ test('deduplicates alias variants for the same match on scheduled and TBD days',
     ],
   };
 
-  const merged = mergeDartsApiResults(baseSchedule, apiPayload, '2026-12-20T15:00:00Z', {
+  const merged = mergeDartsApiResults(scheduleWithTbdSlots(), apiPayload, '2026-12-20T15:00:00Z', {
     filterWorldChampionship: true,
     targetEventId: 'ev_N0V4RZ',
   });
@@ -280,6 +295,36 @@ test('deduplicates alias variants for the same match on scheduled and TBD days',
   assert.equal(dec20Afternoon.matches[0].away.sets, 1);
   assert.equal(dec20Afternoon.matches[0].status, 'final');
   assert.equal(dec20Afternoon.matches[1].status, 'tbd');
+});
+
+test('places a pending pairing in its reported session without losing the displaced pairing', () => {
+  const schedule = {
+    days: ['2026-12-22', '2026-12-23'].map((date, index) => ({
+      date,
+      roundCode: 'R2',
+      sessions: [{
+        period: 'evening',
+        matches: [{
+          order: 1, status: 'scheduled', sessionPending: true,
+          home: { name: index ? 'Wessel Nijman' : 'Gary Anderson', seed: index ? 11 : 18, sets: null },
+          away: { name: index ? 'Max Hopp' : 'Michael Smith', seed: null, sets: null },
+        }],
+      }],
+    })),
+  };
+  const result = {
+    started_at: '2026-12-22T19:15:00Z',
+    winner: { name: 'Max Hopp', score: 3 },
+    loser: { name: 'Wessel Nijman', score: 2 },
+  };
+  const merged = mergeDartsApiResults(schedule, [result]);
+  assert.deepEqual(merged.days[0].sessions[0].matches, [{
+    order: 1, status: 'final',
+    home: { name: 'Wessel Nijman', seed: 11, sets: 2 },
+    away: { name: 'Max Hopp', seed: null, sets: 3 },
+  }]);
+  assert.deepEqual(getPendingMatches(merged.days, 'R2'), schedule.days[0].sessions[0].matches);
+  assert.deepEqual(mergeDartsApiResults(merged, [result]).days, merged.days);
 });
 
 test('data/schedule.json contains no duplicate matches in any day', () => {

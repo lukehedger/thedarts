@@ -7,6 +7,7 @@ import {
   formatSessionTime,
   getLocalDateKey,
   getMatchWinner,
+  getPendingMatches,
   getPillMeta,
   getSessionBadge,
   getTodayTarget,
@@ -160,9 +161,9 @@ function renderPlayer(player, side, match, winner) {
   return wrap;
 }
 
-function renderMatchRow(match) {
+function renderMatchRow(match, order = match.order) {
   const li = createEl('li', 'match-row');
-  li.appendChild(createEl('span', 'match-order', String(match.order)));
+  li.appendChild(createEl('span', 'match-order', String(order)));
 
   const winner = getMatchWinner(match);
   li.appendChild(renderPlayer(match.home, 'home', match, winner));
@@ -217,6 +218,7 @@ function renderSessionCard(session) {
 
   const list = createEl('ol', 'match-list');
   for (const match of session.matches ?? []) {
+    if (match.sessionPending) continue;
     list.appendChild(renderMatchRow(match));
   }
   card.appendChild(list);
@@ -269,6 +271,17 @@ function renderDayPanel() {
 
   for (const session of day.sessions ?? []) {
     els.sessionsList.appendChild(renderSessionCard(session));
+  }
+
+  if (day.sessions.some((session) => session.matches.some((match) => match.sessionPending))) {
+    const pending = getPendingMatches(scheduleData.days, day.roundCode);
+    const card = createEl('article', 'session-card');
+    card.appendChild(createEl('h3', 'session-header', 'Round 2 draw'));
+    card.appendChild(createEl('p', 'session-note', '22–23 December · Order of play to be confirmed'));
+    const list = createEl('ol', 'match-list');
+    pending.forEach((match, index) => list.appendChild(renderMatchRow(match, index + 1)));
+    card.appendChild(list);
+    els.sessionsList.appendChild(card);
   }
 }
 
