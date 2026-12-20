@@ -66,6 +66,13 @@ export function getMatchWinner(match) {
   return null;
 }
 
+export function getPendingMatches(days, roundCode) {
+  return days
+    .filter((day) => day.roundCode === roundCode)
+    .flatMap((day) => day.sessions.flatMap((session) => session.matches))
+    .filter((match) => match.sessionPending);
+}
+
 export function getSessionState(session) {
   const matches = session.matches ?? [];
   if (matches.length === 0) return 'scheduled';

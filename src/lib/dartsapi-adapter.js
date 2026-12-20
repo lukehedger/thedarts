@@ -1,3 +1,5 @@
+import { getPendingMatches } from './schedule.js';
+
 const ROUND_CODE_MAP = [
   [/^final$|the\s+final/i, 'Final', 'Final', 13],
   [/semi/i, 'SF', 'Semi-Finals', 11],
@@ -583,6 +585,27 @@ function applyMatchUpdate(existing, incoming, direction) {
   };
 }
 
+function placePendingMatch(days, day, item) {
+  const session = day.sessions.find((s) =>
+    (!item.period || s.period === item.period) && s.matches.some((m) => m.sessionPending)
+  );
+  if (!session) return false;
+
+  const pending = getPendingMatches(days, day.roundCode);
+  const hit = findMatchingMatchInDay({ sessions: [{ matches: pending }] }, item.match);
+  if (!hit) return false;
+
+  // Draw order is not play order. Keep the displaced pairing available for the next sync.
+  const index = session.matches.findIndex((m) => m.sessionPending);
+  const slot = session.matches[index];
+  const fixture = pending[hit.index];
+  const updated = applyMatchUpdate(fixture, item.match, hit.direction);
+  fixture.home = slot.home;
+  fixture.away = slot.away;
+  session.matches[index] = { ...updated, order: slot.order };
+  return true;
+}
+
 const STATUS_PRIORITY = { final: 3, live: 2, scheduled: 1, tbd: 0 };
 
 function deduplicateIncomingByMatchId(items) {
@@ -669,6 +692,7 @@ export function mergeDartsApiResults(
 
     // Pass 1: match incoming records against existing named fixtures in any session of this day.
     for (const item of dayIncoming) {
+      if (placePendingMatch(cloned.days, day, item)) continue;
       const hit = findMatchingMatchInDay(day, item.match);
       if (hit) {
         hit.session.matches[hit.index] = applyMatchUpdate(

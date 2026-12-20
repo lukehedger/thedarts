@@ -44,17 +44,30 @@ test('formats session start times cleanly in 24-hour format', () => {
   assert.equal(formatSessionTime('2027-01-01T00:00:00Z', 'UTC'), '00:00');
 });
 
-test('computes NEXT UP, FINAL RESULTS, and LIVE session badges', () => {
-  const now = new Date('2026-12-15T17:30:00Z');
-  const nextUpId = findNextUpSessionId(schedule.days, now);
-  assert.equal(nextUpId, '2026-12-15-evening');
+test('round two contains every round one winner exactly once with the original seed', () => {
+  const matches = (round) => schedule.days
+    .filter((day) => day.roundCode === round)
+    .flatMap((day) => day.sessions.flatMap((session) => session.matches));
+  const winners = matches('R1').map((match) => match[getMatchWinner(match)]);
+  const entrants = matches('R2').flatMap((match) => [match.home, match.away]);
+  const byName = (players) => players.map(({ name, seed }) => ({ name, seed }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  assert.equal(entrants.length, 64);
+  assert.deepEqual(byName(entrants), byName(winners));
+});
 
-  const dec15 = schedule.days.find((d) => d.date === '2026-12-15');
-  assert.deepEqual(getSessionBadge(dec15.sessions[0], nextUpId), {
+test('computes NEXT UP, FINAL RESULTS, and LIVE session badges', () => {
+  const dec19 = schedule.days.find((d) => d.date === '2026-12-19');
+  const dec20 = structuredClone(schedule.days.find((d) => d.date === '2026-12-20'));
+  for (const match of dec20.sessions[0].matches) match.status = 'scheduled';
+  const nextUpId = findNextUpSessionId([dec19, dec20], new Date('2026-12-20T09:00:00Z'));
+  assert.equal(nextUpId, '2026-12-20-afternoon');
+
+  assert.deepEqual(getSessionBadge(dec19.sessions[1], nextUpId), {
     label: 'FINAL RESULTS',
     variant: 'final',
   });
-  assert.deepEqual(getSessionBadge(dec15.sessions[1], nextUpId), {
+  assert.deepEqual(getSessionBadge(dec20.sessions[0], nextUpId), {
     label: 'NEXT UP',
     variant: 'next-up',
   });
