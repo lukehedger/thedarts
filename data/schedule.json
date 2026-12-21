@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-20T01:40:58.907Z",
+  "lastSyncedAt": "2026-12-21T03:54:55.616Z",
   "source": "dartsapi",
   "days": [
     {
@@ -1141,58 +1141,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Cor Dekker",
                 "seed": null,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Ian White",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Andrew Gilding",
                 "seed": 28,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Haruki Muramatsu",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Jack Drayton",
                 "seed": null,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Jeffrey de Graaf",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Joe Cullen",
                 "seed": 32,
-                "sets": null
+                "sets": 0
               },
               "away": {
                 "name": "Scott Williams",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             }
           ]
@@ -1206,58 +1206,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Kevin Doets",
                 "seed": 17,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Connor Scutt",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Beau Greaves",
                 "seed": null,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Gabriel Clemens",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Luke Littler",
                 "seed": 1,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Adam Sevada",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Jermaine Wattimena",
                 "seed": 20,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Ricky Evans",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             }
           ]
