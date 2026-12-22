@@ -1419,21 +1419,6 @@
               "order": 1,
               "status": "scheduled",
               "home": {
-                "name": "Gian van Veen",
-                "seed": 2,
-                "sets": null
-              },
-              "away": {
-                "name": "Henry Coates",
-                "seed": null,
-                "sets": null
-              },
-              "sessionPending": true
-            },
-            {
-              "order": 2,
-              "status": "scheduled",
-              "home": {
                 "name": "Daryl Gurney",
                 "seed": 31,
                 "sets": null
@@ -1442,8 +1427,21 @@
                 "name": "Mensur Suljovic",
                 "seed": null,
                 "sets": null
+              }
+            },
+            {
+              "order": 2,
+              "status": "scheduled",
+              "home": {
+                "name": "Niels Zonneveld",
+                "seed": 26,
+                "sets": null
               },
-              "sessionPending": true
+              "away": {
+                "name": "Paolo Nebrida",
+                "seed": null,
+                "sets": null
+              }
             },
             {
               "order": 3,
@@ -1457,23 +1455,21 @@
                 "name": "Justin Hood",
                 "seed": null,
                 "sets": null
-              },
-              "sessionPending": true
+              }
             },
             {
               "order": 4,
               "status": "scheduled",
               "home": {
-                "name": "Gary Anderson",
-                "seed": 18,
+                "name": "Stephen Bunting",
+                "seed": 10,
                 "sets": null
               },
               "away": {
-                "name": "Michael Smith",
+                "name": "Lukas Wenig",
                 "seed": null,
                 "sets": null
-              },
-              "sessionPending": true
+              }
             }
           ]
         },
@@ -1488,51 +1484,6 @@
               "order": 1,
               "status": "scheduled",
               "home": {
-                "name": "Ross Smith",
-                "seed": 7,
-                "sets": null
-              },
-              "away": {
-                "name": "Rob Owen",
-                "seed": null,
-                "sets": null
-              },
-              "sessionPending": true
-            },
-            {
-              "order": 2,
-              "status": "scheduled",
-              "home": {
-                "name": "Niels Zonneveld",
-                "seed": 26,
-                "sets": null
-              },
-              "away": {
-                "name": "Paolo Nebrida",
-                "seed": null,
-                "sets": null
-              },
-              "sessionPending": true
-            },
-            {
-              "order": 3,
-              "status": "scheduled",
-              "home": {
-                "name": "Stephen Bunting",
-                "seed": 10,
-                "sets": null
-              },
-              "away": {
-                "name": "Lukas Wenig",
-                "seed": null,
-                "sets": null
-              },
-              "sessionPending": true
-            },
-            {
-              "order": 4,
-              "status": "scheduled",
-              "home": {
                 "name": "Dirk van Duijvenbode",
                 "seed": 23,
                 "sets": null
@@ -1541,8 +1492,49 @@
                 "name": "Raymond van Barneveld",
                 "seed": null,
                 "sets": null
+              }
+            },
+            {
+              "order": 2,
+              "status": "scheduled",
+              "home": {
+                "name": "Gary Anderson",
+                "seed": 18,
+                "sets": null
               },
-              "sessionPending": true
+              "away": {
+                "name": "Michael Smith",
+                "seed": null,
+                "sets": null
+              }
+            },
+            {
+              "order": 3,
+              "status": "scheduled",
+              "home": {
+                "name": "Gian van Veen",
+                "seed": 2,
+                "sets": null
+              },
+              "away": {
+                "name": "Henry Coates",
+                "seed": null,
+                "sets": null
+              }
+            },
+            {
+              "order": 4,
+              "status": "scheduled",
+              "home": {
+                "name": "Ross Smith",
+                "seed": 7,
+                "sets": null
+              },
+              "away": {
+                "name": "Rob Owen",
+                "seed": null,
+                "sets": null
+              }
             }
           ]
         }
@@ -1565,21 +1557,6 @@
               "order": 1,
               "status": "scheduled",
               "home": {
-                "name": "Raymond Smith",
-                "seed": null,
-                "sets": null
-              },
-              "away": {
-                "name": "Alan Soutar",
-                "seed": null,
-                "sets": null
-              },
-              "sessionPending": true
-            },
-            {
-              "order": 2,
-              "status": "scheduled",
-              "home": {
                 "name": "Niko Springer",
                 "seed": 30,
                 "sets": null
@@ -1588,23 +1565,35 @@
                 "name": "Ryuta Arihara",
                 "seed": null,
                 "sets": null
+              }
+            },
+            {
+              "order": 2,
+              "status": "scheduled",
+              "home": {
+                "name": "Ryan Joyce",
+                "seed": 27,
+                "sets": null
               },
-              "sessionPending": true
+              "away": {
+                "name": "Nitin Kumar",
+                "seed": null,
+                "sets": null
+              }
             },
             {
               "order": 3,
               "status": "scheduled",
               "home": {
-                "name": "Ryan Searle",
-                "seed": 14,
-                "sets": null
-              },
-              "away": {
-                "name": "Cam Crabtree",
+                "name": "Raymond Smith",
                 "seed": null,
                 "sets": null
               },
-              "sessionPending": true
+              "away": {
+                "name": "Alan Soutar",
+                "seed": null,
+                "sets": null
+              }
             },
             {
               "order": 4,
@@ -1618,8 +1607,7 @@
                 "name": "Man Lok Leung",
                 "seed": null,
                 "sets": null
-              },
-              "sessionPending": true
+              }
             }
           ]
         },
@@ -1634,36 +1622,6 @@
               "order": 1,
               "status": "scheduled",
               "home": {
-                "name": "Michael van Gerwen",
-                "seed": 6,
-                "sets": null
-              },
-              "away": {
-                "name": "Keane Barry",
-                "seed": null,
-                "sets": null
-              },
-              "sessionPending": true
-            },
-            {
-              "order": 2,
-              "status": "scheduled",
-              "home": {
-                "name": "Ryan Joyce",
-                "seed": 27,
-                "sets": null
-              },
-              "away": {
-                "name": "Nitin Kumar",
-                "seed": null,
-                "sets": null
-              },
-              "sessionPending": true
-            },
-            {
-              "order": 3,
-              "status": "scheduled",
-              "home": {
                 "name": "Wessel Nijman",
                 "seed": 11,
                 "sets": null
@@ -1672,8 +1630,35 @@
                 "name": "Max Hopp",
                 "seed": null,
                 "sets": null
+              }
+            },
+            {
+              "order": 2,
+              "status": "scheduled",
+              "home": {
+                "name": "Ryan Searle",
+                "seed": 14,
+                "sets": null
               },
-              "sessionPending": true
+              "away": {
+                "name": "Cam Crabtree",
+                "seed": null,
+                "sets": null
+              }
+            },
+            {
+              "order": 3,
+              "status": "scheduled",
+              "home": {
+                "name": "Michael van Gerwen",
+                "seed": 6,
+                "sets": null
+              },
+              "away": {
+                "name": "Keane Barry",
+                "seed": null,
+                "sets": null
+              }
             },
             {
               "order": 4,
@@ -1687,8 +1672,7 @@
                 "name": "Dave Chisnall",
                 "seed": null,
                 "sets": null
-              },
-              "sessionPending": true
+              }
             }
           ]
         }

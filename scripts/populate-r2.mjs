@@ -12,7 +12,7 @@ const winners = new Map(matches('R1').map((match) => {
   return [player.name, { ...player, sets: null }];
 }));
 
-// 20–21 December in session order, followed by the remaining draw in bracket order.
+// 20–23 December in order of play, afternoon followed by evening.
 const pairs = [
   ['Cor Dekker', 'Ian White'],
   ['Andrew Gilding', 'Haruki Muramatsu'],
@@ -30,21 +30,21 @@ const pairs = [
   ['Joe Hunt', 'Archie Self'],
   ['Luke Humphries', 'Bradley Brooks'],
   ['Nathan Aspinall', 'Callan Rydz'],
-  ['Gian van Veen', 'Henry Coates'],
   ['Daryl Gurney', 'Mensur Suljovic'],
-  ['Danny Noppert', 'Justin Hood'],
-  ['Gary Anderson', 'Michael Smith'],
-  ['Ross Smith', 'Rob Owen'],
   ['Niels Zonneveld', 'Paolo Nebrida'],
+  ['Danny Noppert', 'Justin Hood'],
   ['Stephen Bunting', 'Lukas Wenig'],
   ['Dirk van Duijvenbode', 'Raymond van Barneveld'],
-  ['Raymond Smith', 'Alan Soutar'],
+  ['Gary Anderson', 'Michael Smith'],
+  ['Gian van Veen', 'Henry Coates'],
+  ['Ross Smith', 'Rob Owen'],
   ['Niko Springer', 'Ryuta Arihara'],
-  ['Ryan Searle', 'Cam Crabtree'],
-  ['Luke Woodhouse', 'Man Lok Leung'],
-  ['Michael van Gerwen', 'Keane Barry'],
   ['Ryan Joyce', 'Nitin Kumar'],
+  ['Raymond Smith', 'Alan Soutar'],
+  ['Luke Woodhouse', 'Man Lok Leung'],
   ['Wessel Nijman', 'Max Hopp'],
+  ['Ryan Searle', 'Cam Crabtree'],
+  ['Michael van Gerwen', 'Keane Barry'],
   ['Damon Heta', 'Dave Chisnall'],
 ];
 assert.deepEqual(pairs.flat().sort(), [...winners.keys()].sort());
@@ -52,15 +52,14 @@ const fixtures = matches('R2');
 assert.equal(fixtures.length, pairs.length);
 if (fixtures.every((match) => match.status === 'tbd')) {
   fixtures.forEach((match, i) => {
+    const [home, away] = pairs[i];
     match.status = 'scheduled';
-    match.home = winners.get(pairs[i][0]);
-    match.away = winners.get(pairs[i][1]);
-    if (i >= 16) match.sessionPending = true;
+    match.home = winners.get(home);
+    match.away = winners.get(away);
   });
   await writeFile(path, `${JSON.stringify(schedule, null, 2)}\n`);
 } else {
-  const actual = fixtures.map(({ home, away }) => [home.name, away.name]);
-  assert.deepEqual(actual.slice(0, 16), pairs.slice(0, 16));
-  assert.deepEqual(actual.slice(16).sort(), pairs.slice(16).sort());
-  console.log('Round 2 already matches the draw; schedule left unchanged.');
+  assert.ok(fixtures.every((match) => !match.sessionPending), 'Round 2 has unassigned fixtures');
+  assert.deepEqual(fixtures.map(({ home, away }) => [home.name, away.name]), pairs);
+  console.log('Round 2 already matches the order of play; schedule left unchanged.');
 }
