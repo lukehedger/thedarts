@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-21T03:54:55.616Z",
+  "lastSyncedAt": "2026-12-22T02:32:52.040Z",
   "source": "dartsapi",
   "days": [
     {
@@ -1279,58 +1279,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "William O'Connor",
                 "seed": 29,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Ritchie Edhouse",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Krzysztof Ratajski",
                 "seed": 21,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Christian Perez",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Adam Gawlas",
                 "seed": null,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Charlie Manby",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Rob Cross",
                 "seed": 24,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Ricardo Pietreczko",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             }
           ]
@@ -1344,58 +1344,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Martin Schindler",
                 "seed": 12,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Karel Sedlacek",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Joe Hunt",
                 "seed": null,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Archie Self",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Luke Humphries",
                 "seed": 4,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Bradley Brooks",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Nathan Aspinall",
                 "seed": 9,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Callan Rydz",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             }
           ]
