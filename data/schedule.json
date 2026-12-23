@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-22T02:32:52.040Z",
+  "lastSyncedAt": "2026-12-23T03:03:52.284Z",
   "source": "dartsapi",
   "days": [
     {
@@ -1417,58 +1417,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Daryl Gurney",
                 "seed": 31,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Mensur Suljovic",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Niels Zonneveld",
                 "seed": 26,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Paolo Nebrida",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Danny Noppert",
                 "seed": 15,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Justin Hood",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Stephen Bunting",
                 "seed": 10,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Lukas Wenig",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             }
           ]
@@ -1482,58 +1482,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Dirk van Duijvenbode",
                 "seed": 23,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Raymond van Barneveld",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Gary Anderson",
                 "seed": 18,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Michael Smith",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Gian van Veen",
                 "seed": 2,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Henry Coates",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Ross Smith",
                 "seed": 7,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Rob Owen",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             }
           ]
