@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-23T03:03:52.284Z",
+  "lastSyncedAt": "2026-12-24T12:06:56.386Z",
   "source": "dartsapi",
   "days": [
     {
@@ -1555,58 +1555,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Niko Springer",
                 "seed": 30,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Ryuta Arihara",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Ryan Joyce",
                 "seed": 27,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Nitin Kumar",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Raymond Smith",
                 "seed": null,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Alan Soutar",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Luke Woodhouse",
                 "seed": 19,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Man Lok Leung",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             }
           ]
@@ -1620,58 +1620,58 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Wessel Nijman",
                 "seed": 11,
-                "sets": null
+                "sets": 0
               },
               "away": {
                 "name": "Max Hopp",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Ryan Searle",
                 "seed": 14,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Cam Crabtree",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Michael van Gerwen",
                 "seed": 6,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Keane Barry",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 4,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Damon Heta",
                 "seed": 22,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Dave Chisnall",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             }
           ]
