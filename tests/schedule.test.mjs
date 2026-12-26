@@ -44,16 +44,24 @@ test('formats session start times cleanly in 24-hour format', () => {
   assert.equal(formatSessionTime('2027-01-01T00:00:00Z', 'UTC'), '00:00');
 });
 
-test('round two contains every round one winner exactly once with the original seed', () => {
-  const matches = (round) => schedule.days
-    .filter((day) => day.roundCode === round)
-    .flatMap((day) => day.sessions.flatMap((session) => session.matches));
-  const winners = matches('R1').map((match) => match[getMatchWinner(match)]);
-  const entrants = matches('R2').flatMap((match) => [match.home, match.away]);
+test('rounds two and three include each previous winner once with the original seed', () => {
+  const sessions = schedule.days.flatMap((day) => day.sessions);
+  const matches = (round) => sessions
+    .filter((session) => session.roundName === round)
+    .flatMap((session) => session.matches);
+  const roundTwo = matches('Round 2');
+  const mixed = sessions.find((session) => session.id === '2026-12-29-evening');
+  const roundThree = [...matches('Round 3'), mixed.matches[0]];
   const byName = (players) => players.map(({ name, seed }) => ({ name, seed }))
     .sort((a, b) => a.name.localeCompare(b.name));
-  assert.equal(entrants.length, 64);
-  assert.deepEqual(byName(entrants), byName(winners));
+
+  assert.equal(roundTwo.length, 32);
+  assert.equal(roundThree.length, 16);
+  for (const [previous, current] of [[matches('Round 1'), roundTwo], [roundTwo, roundThree]]) {
+    const winners = previous.map((match) => match[getMatchWinner(match)]);
+    const entrants = current.flatMap((match) => [match.home, match.away]);
+    assert.deepEqual(byName(entrants), byName(winners));
+  }
 });
 
 test('computes NEXT UP, FINAL RESULTS, and LIVE session badges', () => {
