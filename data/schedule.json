@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-24T12:06:56.386Z",
+  "lastSyncedAt": "2026-12-28T00:34:29.647Z",
   "source": "dartsapi",
   "days": [
     {
@@ -1717,44 +1717,44 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Adam Gawlas",
                 "seed": null,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Jermaine Wattimena",
                 "seed": 20,
-                "sets": null
+                "sets": 4
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Cor Dekker",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
                 "name": "Kevin Doets",
                 "seed": 17,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Callan Rydz",
                 "seed": null,
-                "sets": null
+                "sets": 0
               },
               "away": {
                 "name": "Rob Cross",
                 "seed": 24,
-                "sets": null
+                "sets": 4
               }
             }
           ]
@@ -1768,44 +1768,44 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Martin Schindler",
                 "seed": 12,
-                "sets": null
+                "sets": 4
               },
               "away": {
                 "name": "Krzysztof Ratajski",
                 "seed": 21,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Beau Greaves",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
                 "name": "Jack Drayton",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Luke Littler",
                 "seed": 1,
-                "sets": null
+                "sets": 4
               },
               "away": {
                 "name": "Scott Williams",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             }
           ]
