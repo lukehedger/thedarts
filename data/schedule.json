@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-28T00:34:29.647Z",
+  "lastSyncedAt": "2026-12-29T10:25:20.226Z",
   "source": "dartsapi",
   "days": [
     {
@@ -1827,44 +1827,44 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Alan Soutar",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
                 "name": "Niko Springer",
                 "seed": 30,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Archie Self",
                 "seed": null,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Andrew Gilding",
                 "seed": 28,
-                "sets": null
+                "sets": 4
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Justin Hood",
                 "seed": null,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Gary Anderson",
                 "seed": 18,
-                "sets": null
+                "sets": 4
               }
             }
           ]
@@ -1878,44 +1878,44 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Ross Smith",
                 "seed": 7,
-                "sets": null
+                "sets": 4
               },
               "away": {
                 "name": "Niels Zonneveld",
                 "seed": 26,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Luke Humphries",
                 "seed": 4,
-                "sets": null
+                "sets": 4
               },
               "away": {
                 "name": "Ritchie Edhouse",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Gian van Veen",
                 "seed": 2,
-                "sets": null
+                "sets": 3
               },
               "away": {
                 "name": "Daryl Gurney",
                 "seed": 31,
-                "sets": null
+                "sets": 4
               }
             }
           ]
