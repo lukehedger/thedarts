@@ -1985,7 +1985,7 @@
           "startsAt": "2026-12-29T19:00:00Z",
           "roundName": "Rounds 3 & 4",
           "bestOfSets": 7,
-          "note": "Round 3 ends with the first match. The next two matches open Round 4.",
+          "note": "Round 3 ends with the first match. Round 4 is shown in bracket order across 29–30 December, not confirmed order of play.",
           "matches": [
             {
               "order": 1,
@@ -2003,29 +2003,29 @@
             },
             {
               "order": 2,
-              "status": "tbd",
+              "status": "scheduled",
               "home": {
-                "name": null,
-                "seed": null,
+                "name": "Luke Littler",
+                "seed": 1,
                 "sets": null
               },
               "away": {
-                "name": null,
+                "name": "Cor Dekker",
                 "seed": null,
                 "sets": null
               }
             },
             {
               "order": 3,
-              "status": "tbd",
+              "status": "scheduled",
               "home": {
-                "name": null,
+                "name": "Beau Greaves",
                 "seed": null,
                 "sets": null
               },
               "away": {
-                "name": null,
-                "seed": null,
+                "name": "Rob Cross",
+                "seed": 24,
                 "sets": null
               }
             }
@@ -2045,46 +2045,47 @@
           "startsAt": "2026-12-30T12:30:00Z",
           "roundName": "Round 4",
           "bestOfSets": 7,
+          "note": "Round 4 is shown in bracket order across 29–30 December. Session assignments are provisional.",
           "matches": [
             {
               "order": 1,
-              "status": "tbd",
+              "status": "scheduled",
               "home": {
-                "name": null,
-                "seed": null,
+                "name": "Luke Humphries",
+                "seed": 4,
                 "sets": null
               },
               "away": {
-                "name": null,
-                "seed": null,
+                "name": "Jermaine Wattimena",
+                "seed": 20,
                 "sets": null
               }
             },
             {
               "order": 2,
-              "status": "tbd",
+              "status": "scheduled",
               "home": {
-                "name": null,
-                "seed": null,
+                "name": "Andrew Gilding",
+                "seed": 28,
                 "sets": null
               },
               "away": {
-                "name": null,
-                "seed": null,
+                "name": "Martin Schindler",
+                "seed": 12,
                 "sets": null
               }
             },
             {
               "order": 3,
-              "status": "tbd",
+              "status": "scheduled",
               "home": {
-                "name": null,
-                "seed": null,
+                "name": "Daryl Gurney",
+                "seed": 31,
                 "sets": null
               },
               "away": {
-                "name": null,
-                "seed": null,
+                "name": "Gary Anderson",
+                "seed": 18,
                 "sets": null
               }
             }
@@ -2096,13 +2097,14 @@
           "startsAt": "2026-12-30T19:00:00Z",
           "roundName": "Round 4",
           "bestOfSets": 7,
+          "note": "Session assignments are provisional. Smith faces Bunting or Van Barneveld. Soutar faces Crabtree or Leung. The remaining tie is Van Gerwen or Joyce against Hopp or Chisnall.",
           "matches": [
             {
               "order": 1,
               "status": "tbd",
               "home": {
-                "name": null,
-                "seed": null,
+                "name": "Ross Smith",
+                "seed": 7,
                 "sets": null
               },
               "away": {
@@ -2115,7 +2117,7 @@
               "order": 2,
               "status": "tbd",
               "home": {
-                "name": null,
+                "name": "Alan Soutar",
                 "seed": null,
                 "sets": null
               },
