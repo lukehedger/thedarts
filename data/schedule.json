@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-29T10:25:20.226Z",
+  "lastSyncedAt": "2026-12-30T07:36:11.048Z",
   "source": "dartsapi",
   "days": [
     {
@@ -1937,44 +1937,44 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Cam Crabtree",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
                 "name": "Man Lok Leung",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Max Hopp",
                 "seed": null,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Dave Chisnall",
                 "seed": null,
-                "sets": null
+                "sets": 4
               }
             },
             {
               "order": 3,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Stephen Bunting",
                 "seed": 10,
-                "sets": null
+                "sets": 4
               },
               "away": {
                 "name": "Raymond van Barneveld",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             }
           ]
@@ -1989,44 +1989,44 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Michael van Gerwen",
                 "seed": 6,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Ryan Joyce",
                 "seed": 27,
-                "sets": null
+                "sets": 4
               }
             },
             {
               "order": 2,
-              "status": "tbd",
+              "status": "final",
               "home": {
-                "name": null,
+                "name": "Rob Cross",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
-                "name": null,
+                "name": "Beau Greaves",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 3,
-              "status": "tbd",
+              "status": "final",
               "home": {
-                "name": null,
+                "name": "Luke Littler",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
-                "name": null,
+                "name": "Cor Dekker",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             }
           ]
