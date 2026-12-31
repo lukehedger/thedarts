@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-30T07:36:11.048Z",
+  "lastSyncedAt": "2026-12-31T10:10:38.616Z",
   "source": "dartsapi",
   "days": [
     {
@@ -2048,44 +2048,44 @@
           "matches": [
             {
               "order": 1,
-              "status": "tbd",
+              "status": "final",
               "home": {
-                "name": null,
+                "name": "Alan Soutar",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
-                "name": null,
+                "name": "Cam Crabtree",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 2,
-              "status": "tbd",
+              "status": "final",
               "home": {
-                "name": null,
+                "name": "Andrew Gilding",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
-                "name": null,
+                "name": "Martin Schindler",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             },
             {
               "order": 3,
-              "status": "tbd",
+              "status": "final",
               "home": {
-                "name": null,
+                "name": "Gary Anderson",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
-                "name": null,
+                "name": "Daryl Gurney",
                 "seed": null,
-                "sets": null
+                "sets": 0
               }
             }
           ]
@@ -2099,44 +2099,44 @@
           "matches": [
             {
               "order": 1,
-              "status": "tbd",
+              "status": "final",
               "home": {
-                "name": null,
+                "name": "Ross Smith",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
-                "name": null,
+                "name": "Stephen Bunting",
                 "seed": null,
-                "sets": null
+                "sets": 2
               }
             },
             {
               "order": 2,
-              "status": "tbd",
+              "status": "final",
               "home": {
-                "name": null,
+                "name": "Luke Humphries",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
-                "name": null,
+                "name": "Jermaine Wattimena",
                 "seed": null,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 3,
-              "status": "tbd",
+              "status": "final",
               "home": {
-                "name": null,
+                "name": "Ryan Joyce",
                 "seed": null,
-                "sets": null
+                "sets": 4
               },
               "away": {
-                "name": null,
+                "name": "Dave Chisnall",
                 "seed": null,
-                "sets": null
+                "sets": 3
               }
             }
           ]
