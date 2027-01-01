@@ -2166,29 +2166,29 @@
           "matches": [
             {
               "order": 1,
-              "status": "tbd",
+              "status": "scheduled",
               "home": {
-                "name": null,
+                "name": "Alan Soutar",
                 "seed": null,
                 "sets": null
               },
               "away": {
-                "name": null,
-                "seed": null,
+                "name": "Ryan Joyce",
+                "seed": 27,
                 "sets": null
               }
             },
             {
               "order": 2,
-              "status": "tbd",
+              "status": "scheduled",
               "home": {
-                "name": null,
-                "seed": null,
+                "name": "Gary Anderson",
+                "seed": 18,
                 "sets": null
               },
               "away": {
-                "name": null,
-                "seed": null,
+                "name": "Ross Smith",
+                "seed": 7,
                 "sets": null
               }
             }
@@ -2203,29 +2203,29 @@
           "matches": [
             {
               "order": 1,
-              "status": "tbd",
+              "status": "scheduled",
               "home": {
-                "name": null,
-                "seed": null,
+                "name": "Luke Humphries",
+                "seed": 4,
                 "sets": null
               },
               "away": {
-                "name": null,
-                "seed": null,
+                "name": "Andrew Gilding",
+                "seed": 28,
                 "sets": null
               }
             },
             {
               "order": 2,
-              "status": "tbd",
+              "status": "scheduled",
               "home": {
-                "name": null,
-                "seed": null,
+                "name": "Luke Littler",
+                "seed": 1,
                 "sets": null
               },
               "away": {
-                "name": null,
-                "seed": null,
+                "name": "Rob Cross",
+                "seed": 24,
                 "sets": null
               }
             }
