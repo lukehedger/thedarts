@@ -10,7 +10,7 @@
     "dartsApiEventId": "ev_N0V4RZ",
     "dartsApiCompetitionId": "cp_P0X9NS"
   },
-  "lastSyncedAt": "2026-12-31T10:10:38.616Z",
+  "lastSyncedAt": "2027-01-02T02:28:38.661Z",
   "source": "dartsapi",
   "days": [
     {
@@ -2166,30 +2166,30 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Alan Soutar",
                 "seed": null,
-                "sets": null
+                "sets": 1
               },
               "away": {
                 "name": "Ryan Joyce",
                 "seed": 27,
-                "sets": null
+                "sets": 5
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Gary Anderson",
                 "seed": 18,
-                "sets": null
+                "sets": 2
               },
               "away": {
                 "name": "Ross Smith",
                 "seed": 7,
-                "sets": null
+                "sets": 5
               }
             }
           ]
@@ -2203,30 +2203,30 @@
           "matches": [
             {
               "order": 1,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Luke Humphries",
                 "seed": 4,
-                "sets": null
+                "sets": 5
               },
               "away": {
                 "name": "Andrew Gilding",
                 "seed": 28,
-                "sets": null
+                "sets": 1
               }
             },
             {
               "order": 2,
-              "status": "scheduled",
+              "status": "final",
               "home": {
                 "name": "Luke Littler",
                 "seed": 1,
-                "sets": null
+                "sets": 5
               },
               "away": {
                 "name": "Rob Cross",
                 "seed": 24,
-                "sets": null
+                "sets": 3
               }
             }
           ]
